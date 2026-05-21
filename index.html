@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SageMaker Zero to Hero — 5 Day Study Plan</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0d1117;color:#c9d1d9;line-height:1.6}
+.container{max-width:900px;margin:0 auto;padding:20px}
+h1{text-align:center;color:#58a6ff;font-size:2em;margin:30px 0 5px}
+.subtitle{text-align:center;color:#8b949e;margin-bottom:30px;font-size:1.1em}
+.week-header{background:linear-gradient(135deg,#1f6feb,#388bfd);color:#fff;padding:14px 20px;border-radius:8px;font-size:1.3em;font-weight:700;margin:30px 0 15px;cursor:default}
+.day{background:#161b22;border:1px solid #30363d;border-radius:8px;margin-bottom:15px;overflow:hidden}
+.day-header{padding:14px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.day-header:hover{background:#1c2128}
+.day-header h3{color:#58a6ff;font-size:1.05em}
+.day-header .tag{font-size:.75em;padding:3px 10px;border-radius:12px;font-weight:600}
+.tag-learn{background:#1f3a2a;color:#3fb950}
+.tag-challenge{background:#3b2e1a;color:#d29922}
+.tag-quiz{background:#2a1f3a;color:#bc8cff}
+.arrow{color:#8b949e;transition:transform .2s;font-size:1.2em}
+.arrow.open{transform:rotate(90deg)}
+.day-content{display:none;padding:0 20px 18px;border-top:1px solid #30363d}
+.day-content.show{display:block}
+.section-title{color:#f0f6fc;font-weight:600;margin:14px 0 8px;font-size:.95em}
+ul{padding-left:20px;margin-bottom:8px}
+li{margin-bottom:5px;color:#c9d1d9;font-size:.9em}
+a{color:#58a6ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.challenge-box{background:#1a1e24;border-left:3px solid #d29922;padding:12px 15px;border-radius:0 6px 6px 0;margin:10px 0}
+.challenge-box li{color:#e6c87a}
+.quiz-box{background:#1a1a24;border-left:3px solid #bc8cff;padding:12px 15px;border-radius:0 6px 6px 0;margin:10px 0}
+.quiz-box li{color:#d2b3ff}
+.progress-bar{background:#21262d;border-radius:8px;padding:15px 20px;margin:20px 0;text-align:center}
+.progress-track{background:#30363d;border-radius:4px;height:10px;margin:10px 0}
+.progress-fill{background:linear-gradient(90deg,#1f6feb,#3fb950);height:10px;border-radius:4px;width:0%;transition:width .5s}
+.progress-text{color:#8b949e;font-size:.85em}
+.legend{display:flex;gap:15px;justify-content:center;margin:15px 0;flex-wrap:wrap}
+.legend span{font-size:.8em;display:flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot-learn{background:#3fb950}
+.dot-challenge{background:#d29922}
+.dot-quiz{background:#bc8cff}
+footer{text-align:center;color:#484f58;margin:40px 0 20px;font-size:.8em}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🧠 SageMaker Zero to Hero</h1>
+<p class="subtitle">5 Day Study Plan · 2 hrs/day · Starting May 26, 2026</p>
+
+<div class="legend">
+<span><span class="dot dot-learn"></span> Learning</span>
+<span><span class="dot dot-challenge"></span> Challenge</span>
+<span><span class="dot dot-quiz"></span> Knowledge Check</span>
+</div>
+
+<div class="progress-bar">
+<strong style="color:#58a6ff">Progress</strong>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<p class="progress-text"><span id="completed">0</span> / 5 days completed</p>
+</div>
+
+<!-- WEEK 1 -->
+<div class="week-header">Week 1 — SageMaker End to End</div>
+
+<div class="day" data-day="1">
+<div class="day-header" onclick="toggle(this)">
+<h3>Day 1 — SageMaker Studio, Notebooks & Foundations</h3>
+<div><span class="tag tag-learn">Learning</span> <span class="arrow">▶</span></div>
+</div>
+<div class="day-content">
+<p class="section-title">Topics & Reading (1 hr)</p>
+<ul>
+<li><strong>What is SageMaker</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html" target="_blank">What is Amazon SageMaker?</a></li>
+<li><strong>SageMaker Studio overview</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/studio.html" target="_blank">Amazon SageMaker Studio</a></li>
+<li><strong>Studio Domains & User Profiles</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/gs-studio-onboard.html" target="_blank">Onboard to SageMaker Studio</a></li>
+<li><strong>SageMaker Notebooks (classic & Studio notebooks)</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/nbi.html" target="_blank">SageMaker Notebook Instances</a></li>
+<li><strong>IAM roles for SageMaker</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html" target="_blank">SageMaker Roles</a> — focus on execution role concept</li>
+<li><strong>SageMaker pricing model</strong> — Skim <a href="https://aws.amazon.com/sagemaker/pricing/" target="_blank">SageMaker Pricing</a></li>
+</ul>
+<div class="challenge-box">
+<p class="section-title" style="color:#d29922;margin-top:0">Hands-on (1 hr)</p>
+<ul>
+<li>Create a SageMaker Studio domain (if not already done)</li>
+<li>Launch a Studio notebook and run a simple Python script</li>
+<li>Explore the Studio UI: Home, Experiments, Pipelines, Models</li>
+<li>Identify the execution role ARN and check its permissions</li>
+</ul>
+</div>
+<label><input type="checkbox" onchange="updateProgress()"> Mark as complete</label>
+</div>
+</div>
+
+<div class="day" data-day="2">
+<div class="day-header" onclick="toggle(this)">
+<h3>Day 2 — Training Jobs & Built-in Algorithms</h3>
+<div><span class="tag tag-learn">Learning</span> <span class="arrow">▶</span></div>
+</div>
+<div class="day-content">
+<p class="section-title">Topics & Reading (1 hr)</p>
+<ul>
+<li><strong>Training jobs overview</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html" target="_blank">Train Models</a></li>
+<li><strong>Built-in algorithms</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html" target="_blank">Use Amazon SageMaker Built-in Algorithms</a> — skim the list, focus on XGBoost and Linear Learner</li>
+<li><strong>Training with custom containers</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms.html" target="_blank">Use Your Own Algorithms</a></li>
+<li><strong>Hyperparameter tuning</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning.html" target="_blank">Automatic Model Tuning</a></li>
+<li><strong>Training job IAM & VPC config</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/train-vpc.html" target="_blank">Training in a VPC</a></li>
+<li><strong>Input/output: S3 data channels</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-training-algo-running-container.html" target="_blank">How SageMaker Runs Your Training Container</a></li>
+</ul>
+<div class="challenge-box">
+<p class="section-title" style="color:#d29922;margin-top:0">Hands-on (1 hr)</p>
+<ul>
+<li>Run a training job using the XGBoost built-in algorithm with sample data in S3</li>
+<li>Use the SageMaker Python SDK: <code>sagemaker.estimator.Estimator</code></li>
+<li>Monitor the training job in the console — check logs in CloudWatch</li>
+<li>Locate the model artifact in S3 after training completes</li>
+</ul>
+</div>
+<label><input type="checkbox" onchange="updateProgress()"> Mark as complete</label>
+</div>
+</div>
+
+<div class="day" data-day="3">
+<div class="day-header" onclick="toggle(this)">
+<h3>Day 3 — Model Deployment & Inference</h3>
+<div><span class="tag tag-learn">Learning</span> <span class="arrow">▶</span></div>
+</div>
+<div class="day-content">
+<p class="section-title">Topics & Reading (1 hr)</p>
+<ul>
+<li><strong>Deployment options overview</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html" target="_blank">Deploy Models for Inference</a></li>
+<li><strong>Real-time endpoints</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html" target="_blank">Real-time Inference</a></li>
+<li><strong>Serverless inference</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html" target="_blank">Serverless Inference</a></li>
+<li><strong>Batch transform</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html" target="_blank">Batch Transform</a></li>
+<li><strong>Async inference</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html" target="_blank">Asynchronous Inference</a></li>
+<li><strong>Auto-scaling endpoints</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/endpoint-auto-scaling.html" target="_blank">Automatically Scale Endpoints</a></li>
+<li><strong>Multi-model & multi-container endpoints</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html" target="_blank">Multi-Model Endpoints</a></li>
+</ul>
+<div class="challenge-box">
+<p class="section-title" style="color:#d29922;margin-top:0">Hands-on (1 hr)</p>
+<ul>
+<li>Deploy your Day 2 trained model to a real-time endpoint</li>
+<li>Invoke the endpoint with <code>boto3 sagemaker-runtime invoke-endpoint</code></li>
+<li>Check CloudWatch metrics: Invocations, ModelLatency, OverheadLatency</li>
+<li>Delete the endpoint when done (avoid charges!)</li>
+</ul>
+</div>
+<label><input type="checkbox" onchange="updateProgress()"> Mark as complete</label>
+</div>
+</div>
+
+<div class="day" data-day="4">
+<div class="day-header" onclick="toggle(this)">
+<h3>Day 4 — Pipelines, MLflow & MLOps</h3>
+<div><span class="tag tag-learn">Learning</span> <span class="arrow">▶</span></div>
+</div>
+<div class="day-content">
+<p class="section-title">Topics & Reading (1 hr)</p>
+<ul>
+<li><strong>SageMaker Pipelines</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html" target="_blank">SageMaker Pipelines</a></li>
+<li><strong>Pipeline steps</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html" target="_blank">Pipeline Steps</a> — focus on Training, Processing, Transform steps</li>
+<li><strong>Model Registry</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html" target="_blank">Register and Deploy Models with Model Registry</a></li>
+<li><strong>SageMaker with MLflow</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html" target="_blank">MLflow on SageMaker</a></li>
+<li><strong>MLflow Tracking Server</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-create-tracking-server.html" target="_blank">Create an MLflow Tracking Server</a></li>
+<li><strong>MLflow IAM permissions</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-create-tracking-server-iam.html" target="_blank">MLflow Tracking Server IAM</a></li>
+</ul>
+<div class="challenge-box">
+<p class="section-title" style="color:#d29922;margin-top:0">Hands-on (1 hr)</p>
+<ul>
+<li>Create a simple 2-step pipeline: Processing → Training</li>
+<li>Execute the pipeline and monitor in Studio</li>
+<li>Register the trained model in Model Registry</li>
+<li>Explore the MLflow Tracking Server UI (if available)</li>
+</ul>
+</div>
+<label><input type="checkbox" onchange="updateProgress()"> Mark as complete</label>
+</div>
+</div>
+
+<div class="day" data-day="5">
+<div class="day-header" onclick="toggle(this)">
+<h3>Day 5 — Troubleshooting, Monitoring & Case Readiness</h3>
+<div><span class="tag tag-quiz">Knowledge Check</span> <span class="arrow">▶</span></div>
+</div>
+<div class="day-content">
+<p class="section-title">Topics & Reading (1 hr)</p>
+<ul>
+<li><strong>CloudWatch metrics for SageMaker</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/monitoring-cloudwatch.html" target="_blank">Monitor with CloudWatch</a></li>
+<li><strong>CloudTrail logging</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/logging-using-cloudtrail.html" target="_blank">Log SageMaker API Calls with CloudTrail</a></li>
+<li><strong>Troubleshooting training jobs</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/commons-errors.html" target="_blank">Common Errors</a></li>
+<li><strong>Troubleshooting endpoints</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-troubleshoot.html" target="_blank">Troubleshoot Deployment</a></li>
+<li><strong>VPC & networking issues</strong> — Read <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/infrastructure-connect-to-resources.html" target="_blank">Connect to Resources in a VPC</a></li>
+<li><strong>SageMaker quotas</strong> — Read <a href="https://docs.aws.amazon.com/general/latest/gr/sagemaker.html" target="_blank">SageMaker Service Quotas</a></li>
+</ul>
+<div class="quiz-box">
+<p class="section-title" style="color:#bc8cff;margin-top:0">Knowledge Check</p>
+<ul>
+<li>Training job fails with "Algorithm Error" — where do you look first?</li>
+<li>Endpoint returns ModelError 500 — what are the common causes?</li>
+<li>Customer can't create a notebook instance — what IAM permissions are needed?</li>
+<li>Training job stuck in "Downloading" — what's likely wrong?</li>
+<li>Explain the difference between real-time, serverless, batch, and async inference</li>
+<li>What's the difference between SageMaker Model Registry and MLflow?</li>
+</ul>
+</div>
+<div class="challenge-box">
+<p class="section-title" style="color:#d29922;margin-top:0">Case Simulation (1 hr)</p>
+<ul>
+<li>Scenario 1: Customer's training job fails — diagnose from CloudWatch logs</li>
+<li>Scenario 2: Endpoint invocation returns 5xx — check model container logs</li>
+<li>Scenario 3: Customer can't access Studio — check domain/IAM/VPC config</li>
+<li>Scenario 4: MLflow tracing fails with 403 — you already know this one! 😉</li>
+</ul>
+</div>
+<label><input type="checkbox" onchange="updateProgress()"> Mark as complete</label>
+</div>
+</div>
+
+<footer>SageMaker Zero to Hero · Built for Zamokuhle M. · May 2026</footer>
+
+</div>
+
+<script>
+function toggle(el){
+const content=el.nextElementSibling;
+const arrow=el.querySelector('.arrow');
+content.classList.toggle('show');
+arrow.classList.toggle('open');
+}
+function updateProgress(){
+const checks=document.querySelectorAll('input[type=checkbox]');
+const done=[...checks].filter(c=>c.checked).length;
+document.getElementById('completed').textContent=done;
+document.getElementById('progressFill').style.width=(done/checks.length*100)+'%';
+localStorage.setItem('sm-progress',JSON.stringify([...checks].map(c=>c.checked)));
+}
+(function(){
+const saved=JSON.parse(localStorage.getItem('sm-progress')||'[]');
+const checks=document.querySelectorAll('input[type=checkbox]');
+saved.forEach((v,i)=>{if(checks[i])checks[i].checked=v});
+updateProgress();
+})();
+</script>
+</body>
+</html>
